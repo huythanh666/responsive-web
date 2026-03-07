@@ -1,206 +1,151 @@
-* {
+span[class~="sr-only"] {
+  border: 0 !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  width: 1px !important;
+  position: absolute !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  padding: 0 !important;
+  margin: -1px !important;
+}
+
+html {
   box-sizing: border-box;
 }
 
 body {
-  background-color: #c9d2fc;
+  font-family: sans-serif;
+  color: #0a0a23;
 }
 
-.cat-head {
-  position: absolute;
-  right: 0;
-  left: 0;
+h1 {
+  max-width: 37.25rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+h1 .flex {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 1rem;
+}
+
+h1 .flex span:first-of-type {
+  font-size: 0.7em;
+}
+
+h1 .flex span:last-of-type {
+  font-size: 1.2em;
+}
+
+section {
+  max-width: 40rem;
+  margin: 0 auto;
+  border: 2px solid #d0d0d5;
+}
+
+#years {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  z-index: 999;
   top: 0;
-  bottom: 0;
-  margin: auto;
-  background: linear-gradient(#5e5e5e 85%, #45454f 100%);
-  width: 205px;
-  height: 180px;
-  border: 1px solid #000;
-  border-radius: 46%;
+  background: #0a0a23;
+  color: #fff;
+  padding: 0.5rem calc(1.25rem + 2px) 0.5rem 0;
+  margin: 0 -2px;
 }
 
-.cat-left-ear {
+#years span[class] {
+  font-weight: bold;
+  width: 4.5rem;
+  text-align: right;
+}
+
+.table-wrap {
+  padding: 0 0.75rem 1.5rem 0.75rem;
+}
+
+table {
+  border-collapse: collapse;
+  border: 0;
+  width: 100%;
+  position: relative;
+  margin-top: 3rem;
+}
+
+table caption {
+  color: #356eaf;
+  font-size: 1.3em;
+  font-weight: normal;
   position: absolute;
-  top: -26px;
-  left: -31px;
-  z-index: 1;
-  border-top-left-radius: 90px;
-  border-top-right-radius: 10px;
-  transform: rotate(-45deg);
-  border-left: 35px solid transparent;
-  border-right: 35px solid transparent;
-  border-bottom: 70px solid #5e5e5e;
+  top: -2.25rem;
+  left: 0.5rem;
 }
 
-.cat-right-ear {
-  position: absolute;
-  top: -26px;
-  left: 163px;
-  z-index: 1;
-  transform: rotate(45deg);
-  border-top-left-radius: 90px;
-  border-top-right-radius: 10px;
-  border-left: 35px solid transparent;
-  border-right: 35px solid transparent;
-  border-bottom: 70px solid #5e5e5e;
+tbody td {
+  width: 100vw;
+  min-width: 4rem;
+  max-width: 4rem;
 }
 
-.cat-left-inner-ear {
-  position: absolute;
-  top: 22px;
-  left: -20px;
-  border-top-left-radius: 90px;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 40%;
-  border-bottom-left-radius: 40%;
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  border-bottom: 40px solid #3b3b4f;
+tbody th {
+  width: calc(100% - 12rem);
 }
 
-.cat-right-inner-ear {
-  position: absolute;
-  top: 22px;
-  left: -20px;
-  border-top-left-radius: 90px;
-  border-top-right-radius: 10px;
-  border-bottom-right-radius: 40%;
-  border-bottom-left-radius: 40%;
-  border-left: 20px solid transparent;
-  border-right: 20px solid transparent;
-  border-bottom: 40px solid #3b3b4f;
+tr[class="total"] {
+  border-bottom: 4px double #0a0a23;
+  font-weight: bold;
 }
 
-.cat-left-eye {
-  position: absolute;
-  top: 54px;
-  left: 39px;
-  border-radius: 60%;
-  transform: rotate(25deg);
-  width: 30px;
-  height: 40px;
-  background-color: #000;
+tr[class="total"] th {
+  text-align: left;
+  padding: 0.5rem 0 0.25rem 0.5rem;
 }
 
-.cat-right-eye {
-  position: absolute;
-  top: 54px;
-  left: 134px;
-  border-radius: 60%;
-  transform: rotate(-25deg);
-  width: 30px;
-  height: 40px;
-  background-color: #000;
+tr.total td {
+  text-align: right;
+  padding: 0 0.25rem;
 }
 
-.cat-left-inner-eye {
-  position: absolute;
-  top: 8px;
-  left: 2px;
-  width: 10px;
-  height: 20px;
-  transform: rotate(10deg);
-  background-color: #fff;
-  border-radius: 60%;
+tr.total td:nth-of-type(3) {
+  padding-right: 0.5rem;
 }
 
-.cat-right-inner-eye {
-  position: absolute;
-  top: 8px;
-  left: 18px;
-  transform: rotate(-5deg);
-  width: 10px;
-  height: 20px;
-  background-color: #fff;
-  border-radius: 60%;
+tr.total:hover {
+  background-color: #99c9ff;
 }
 
-.cat-nose {
-  position: absolute;
-  top: 108px;
-  left: 85px;
-  border-top-left-radius: 50%;
-  border-bottom-right-radius: 50%;
-  border-bottom-left-radius: 50%;
-  transform: rotate(180deg);
-  border-left: 15px solid transparent;
-  border-right: 15px solid transparent;
-  border-bottom: 20px solid #442c2c;
+td.current {
+  font-style: italic;
 }
 
-.cat-mouth div {
-  width: 30px;
-  height: 50px;
-  border: 2px solid #000;
-  border-radius: 190%/190px 150px 0 0;
-  border-color: black transparent transparent transparent;
+tr.data {
+  background-image: linear-gradient(to bottom, #dfdfe2 1.845rem, white 1.845rem);
 }
 
-.cat-mouth-line-left {
-  position: absolute;
-  top: 88px;
-  left: 74px;
-  transform: rotate(170deg);
+tr.data th {
+  text-align: left;
+  padding-top: 0.3rem;
+  padding-left: 0.5rem;
 }
 
-.cat-mouth-line-right {
-  position: absolute;
-  top: 88px;
-  left: 91px;
-  transform: rotate(165deg);
+tr.data th .description {
+  display: block;
+  font-weight: normal;
+  font-style: italic;
+  padding: 1rem 0 0.75rem;
+  margin-right: -13.5rem;
 }
 
-.cat-whiskers-left div {
-  width: 40px;
-  height: 1px;
-  background-color: #000;
+tr.data td {
+  vertical-align: top;
+  padding: 0.3rem 0.25rem 0;
+  text-align: right;
 }
 
-.cat-whiskers-right div {
-  width: 40px;
-  height: 1px;
-  background-color: #000;
-}
-
-.cat-whisker-left-top {
-  position: absolute;
-  top: 120px;
-  left: 52px;
-  transform: rotate(10deg);
-}
-
-.cat-whisker-left-middle {
-  position: absolute;
-  top: 127px;
-  left: 52px;
-  transform: rotate(3deg);
-}
-
-.cat-whisker-left-bottom {
-  position: absolute;
-  top: 134px;
-  left: 52px;
-  transform: rotate(-3deg);
-}
-
-.cat-whisker-right-top {
-  position: absolute;
-  top: 120px;
-  left: 109px;
-  transform: rotate(-10deg);
-}
-
-.cat-whisker-right-middle {
-  position: absolute;
-  top: 127px;
-  left: 109px;
-  transform: rotate(-3deg);
-}
-
-.cat-whisker-right-bottom {
-  position: absolute;
-  top: 134px;
-  left: 109px;
-  transform: rotate(3deg);
+tr.data td:last-of-type {
+  padding-right: 0.5rem;
 }
